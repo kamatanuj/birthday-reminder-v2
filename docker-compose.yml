@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  birthday-reminder:
+    build: .
+    container_name: birthday-reminder
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    environment:
+      - DATABASE_PATH=/app/data/birthdays.db

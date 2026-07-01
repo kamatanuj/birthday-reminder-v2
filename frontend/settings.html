@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7c5cfc">
+  <title>Settings — Birthday Reminder</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <script src="/js/app.js"></script>
+  <script>
+    renderAppbar('⚙️ Settings');
+    renderNav('settings');
+    if ('serviceWorker' in navigator) navigator.register('/sw.js');
+  </script>
+
+  <div class="container">
+    <div class="section-title">🔔 Notification Channels</div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px;">✈️ Telegram</h3>
+      <div class="form-group">
+        <label>Bot Token</label>
+        <input type="password" id="tgToken" placeholder="123456:ABC-DEF...">
+      </div>
+      <div class="form-group">
+        <label>Chat ID</label>
+        <input type="text" id="tgChatId" placeholder="5345840625">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px;">💬 WhatsApp (Meta Cloud API)</h3>
+      <div class="form-group">
+        <label>Phone Number ID</label>
+        <input type="text" id="waPhoneId" placeholder="123456789">
+      </div>
+      <div class="form-group">
+        <label>Access Token</label>
+        <input type="password" id="waToken" placeholder="EAAG...">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px;">📧 Email (SMTP)</h3>
+      <div class="form-group">
+        <label>Recipient Email</label>
+        <input type="email" id="emailTo" placeholder="you@example.com">
+      </div>
+      <p style="font-size:0.75rem;color:var(--text2);">SMTP host/port/user/pass configured via .env file</p>
+    </div>
+
+    <div class="section-title">🤖 AI</div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h3>AI Birthday Messages</h3>
+        <p style="font-size:0.75rem;color:var(--text2);margin-top:4px;">Generate personalized greetings via Ollama</p>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="aiToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="section-title">⚙️ Preferences</div>
+    <div class="card">
+      <div class="form-group">
+        <label>Default Timezone</label>
+        <select id="defTz">
+          <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+          <option value="UTC">UTC</option>
+          <option value="America/New_York">America/New_York</option>
+          <option value="Europe/London">Europe/London</option>
+          <option value="Asia/Dubai">Asia/Dubai</option>
+          <option value="Asia/Singapore">Asia/Singapore</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Default Lead Days (comma-separated)</label>
+        <input type="text" id="defLeadDays" placeholder="0,1,7" value="0,1,7">
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="saveSettings()">💾 Save Settings</button>
+
+    <div class="section-title">📂 Import / Export</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="exportData('csv')">📄 Export CSV</button>
+      <button class="btn btn-ghost" onclick="exportData('vcard')">📇 Export vCard</button>
+      <label class="btn btn-ghost" style="cursor:pointer;">
+        📥 Import CSV
+        <input type="file" accept=".csv" style="display:none;" onchange="importData('csv', this.files[0])">
+      </label>
+      <label class="btn btn-ghost" style="cursor:pointer;">
+        📥 Import vCard
+        <input type="file" accept=".vcf" style="display:none;" onchange="importData('vcard', this.files[0])">
+      </label>
+    </div>
+  </div>
+
+  <script src="/js/settings.js"></script>
+</body>
+</html>

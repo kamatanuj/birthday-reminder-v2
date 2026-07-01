@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7c5cfc">
+  <title>Stats — Birthday Reminder</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <script src="/js/app.js"></script>
+  <script>
+    renderAppbar('📊 Stats');
+    renderNav('stats');
+    if ('serviceWorker' in navigator) navigator.register('/sw.js');
+  </script>
+
+  <div class="container">
+    <div class="section-title">📋 Overview</div>
+    <div class="dash-stats">
+      <div class="stat-card"><div class="num" id="totalContacts">0</div><div class="label">Contacts</div></div>
+      <div class="stat-card"><div class="num" id="totalReminders">0</div><div class="label">Reminders</div></div>
+      <div class="stat-card"><div class="num" id="avgAge">—</div><div class="label">Avg Age</div></div>
+    </div>
+
+    <div class="section-title">📅 Month Distribution</div>
+    <div class="bar-chart" id="monthChart"></div>
+    <div style="display:flex;gap:6px;" id="monthLabels"></div>
+
+    <div class="section-title">🏷️ By Category</div>
+    <div id="categoryBreakdown"></div>
+
+    <div class="section-title">📤 Sent Log (Last 20)</div>
+    <div id="sentLog"></div>
+  </div>
+
+  <script src="/js/stats.js"></script>
+</body>
+</html>

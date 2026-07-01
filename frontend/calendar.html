@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7c5cfc">
+  <title>Calendar — Birthday Reminder</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <script src="/js/app.js"></script>
+  <script>
+    renderAppbar('📅 Calendar');
+    renderNav('calendar');
+    if ('serviceWorker' in navigator) navigator.register('/sw.js');
+  </script>
+
+  <div class="container">
+    <div class="cal-month-header">
+      <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <h2 id="calMonthYear"></h2>
+      <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid" id="calGrid"></div>
+
+    <div id="calBirthdays" style="margin-top:20px;"></div>
+  </div>
+
+  <script src="/js/calendar.js"></script>
+</body>
+</html>
